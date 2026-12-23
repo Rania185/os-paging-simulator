@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paging and Address Translation</title>
+<meta name="description" content="An interactive operating systems lesson on paging and logical-to-physical address translation, page tables in main memory, the TLB, Effective Access Time, memory protection, shared pages and swapping. Lecture Mode opens with a title screen and has 29 animated, instructor-controlled topics and a closing summary for a 16:9 display, Study Mode adds expandable explanations and derivations to the same simulations, and Practice Mode checks answers to generated problems, concept questions and written exercises with hints and step-by-step solutions. Light lavender theme with plum headings and buttons, in the style of an algorithm visualiser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lecture">
+<header>
+  <button type="button" id="tocBtn" class="quiet" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Contents</button>
+  <div class="where"><button type="button" id="prevS" class="topic" title="Up arrow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>Previous topic</button><strong id="where"></strong><button type="button" id="nextS" class="topic fwd" title="Down arrow">Next topic<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
+  <span id="fsMsg" aria-live="polite"></span>
+  <div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="study">Study</button><button type="button" data-mode="lecture">Lecture</button><button type="button" data-mode="practice">Practice</button></div>
+  <button type="button" id="fs" class="quiet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>Fullscreen</button>
+</header>
+<div id="shell">
+  <nav id="toc" aria-label="Table of contents" hidden></nav>
+  <main id="main">
+    <section id="title" aria-label="Lecture title"></section>
+    <div id="phead"></div>
+    <section id="intro" aria-live="polite" aria-label="Scenario and question"></section>
+    <div id="stage"><svg id="viz" role="img"></svg><div id="board"></div></div>
+    <section id="dock"><div id="say" aria-live="polite"></div><div id="side"><div id="tabs" role="group" aria-label="Mathematical details"></div><div id="cards"></div></div></section>
+    <div id="article"></div>
+    <div id="practice"></div>
+  </main>
+</div>
+<footer id="foot">
+  <div id="tools"></div>
+  <div class="steps">
+    <button type="button" id="reset" class="quiet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v5h5M4.5 9A6.5 6.5 0 1 1 4 12"/></svg>Reset</button>
+    <button type="button" id="replay" class="quiet" title="Key: R">Replay</button>
+    <button type="button" id="back" title="Left arrow or Page Up">Previous step</button>
+    <span id="dots" aria-hidden="true"></span><span id="count"></span>
+    <button type="button" id="next" class="pri" title="Space, right arrow or Page Down">Next step</button>
+  </div>
+</footer>
+<script src="engine.js"></script>
+<script src="motivation.js"></script>
+<script src="translation.js"></script>
+<script src="numeric.js"></script>
+<script src="memory.js"></script>
+<script src="derivations.js"></script>
+<script src="summary.js"></script>
+<script src="pagetable.js"></script>
+<script src="tlb.js"></script>
+<script src="eat.js"></script>
+<script src="swapping.js"></script>
+<script src="protection.js"></script>
+<script src="closing.js"></script>
+<script src="frames.js"></script>
+<script src="questions.js"></script>
+<script src="study-text.js"></script>
+<script src="study-ext.js"></script>
+<script src="study-prot.js"></script>
+<script src="study-swap.js"></script>
+<script src="study.js"></script>
+<script src="practice-tlb.js"></script>
+<script src="practice-prot.js"></script>
+<script src="practice-swap.js"></script>
+<script src="practice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
