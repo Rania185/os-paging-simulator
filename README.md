@@ -1,6 +1,6 @@
 # Paging and Address Translation
 
-An interactive Operating Systems lesson by **Rania Shahwan · Birzeit University**.
+An interactive Operating Systems lesson 
 
 Where does the byte at logical address 13 live in RAM? Follow it through a page table, move its page to a different frame and see which parts of the address change.
 
