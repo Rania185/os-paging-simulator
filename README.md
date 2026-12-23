@@ -14,13 +14,6 @@ Where does the byte at logical address 13 live in RAM? Follow it through a page 
 
 Topics include frame allocation, binary translation, fragmentation, page tables, TLB replacement, effective access time, protection, shared pages and swapping. A laptop or tablet works best for the diagrams. Progress is stored locally in the browser when available.
 
-## Running locally
-
-Extract the files together and open `index.html`. For a local HTTP preview, run `python -m http.server 8000` in the extracted directory and visit [localhost](http://localhost:8000). No build step is required. Google Fonts are optional.
-
-## GitHub Pages
-
-Publish the repository root from the main branch in Settings → Pages. If you change the account or repository name, update the links above.
 
 ## Reference
 
