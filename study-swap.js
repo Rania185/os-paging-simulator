@@ -18,7 +18,7 @@ ${ANS('Can a process be executed while its memory is only in the backing store?'
 ${ANS('A program with compile-time binding uses physical address 230 MB and is loaded at 300 MB. What goes wrong?', '<p>The address still leads to 230 MB, which now belongs to another process. P2 would use wrong data, or the access would be prevented by memory protection.</p>')}`,
 's13.3': `<h3>When is swapping active?</h3>
 <p>Modified versions of swapping are found on many systems, for example UNIX, Linux and Windows. In the policy described in the slides:</p>
-<ul><li>Swapping is normally disabled.</li><li>It is started if more than a threshold amount of memory is allocated.</li><li>It is disabled again once memory demand falls below the threshold.</li></ul>
+<ul><li>In this simplified model, swapping starts out disabled.</li><li>It is started if more than a threshold amount of memory is allocated.</li><li>It is disabled again once memory demand falls below the threshold.</li></ul>
 <p class="note">The threshold of 80% in the simulation is an illustrative value. Actual operating systems use different and more detailed policies.</p>`,
 's13.4': `<h3>Transfer time</h3>
 <p>The major part of the swap time is transfer time. For a fixed transfer rate it is directly proportional to the amount of memory swapped. Model: the transfers take place one after the other; disk latency and system overhead are neglected.</p>
@@ -35,7 +35,7 @@ ${ANS('What happens if the size of both processes doubles? What happens if the t
 <div class="defs"><div><b>Solution 1: do not swap</b>The affected memory is not moved or reused until the I/O operation is complete.</div><div><b>Solution 2: double buffering</b>I/O always uses a buffer in kernel space. The data is copied between the kernel buffer and the process when the process is in memory. The additional copy is overhead.</div></div>
 ${ANS('Why does double buffering make swapping safe?', '<p>The device uses only kernel memory. The memory of the process is not involved in the I/O operation and can be moved or reused.</p>')}`,
 's13.7': `<h3>Traditional swapping and swapping with paging</h3>
-<p>Traditional swapping of whole processes is uncommon in modern general-purpose operating systems. Modified versions are common: they swap only when free memory is extremely low, and they move pages instead of whole processes.</p>
+<p>Traditional swapping of whole processes is uncommon in modern general-purpose operating systems. Modified versions are common: they can move individual pages under memory pressure. The exact policy varies by system.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>P2 with 100 MB, pages of 4 KB, 50 MB/s</th><th>Whole process</th><th>Selected pages</th></tr></thead><tbody><tr><td>Data transferred</td><td>100 MB</td><td>10 MB</td></tr><tr><td>Pages (256 per MB)</td><td>25,600</td><td>2,560</td></tr><tr><td>Transfer time</td><td>2 s</td><td>0.2 s</td></tr><tr><td>Remains in RAM</td><td>Nothing</td><td>90 MB</td></tr></tbody></table></div>
 <p class="eq">pages per MB = 1,024 KB / (4 KB per page) = 256 pages per MB</p>
 <p class="note">Units in this section: 1 MB = 1,024 KB and 1 s = 1,000 ms.</p>

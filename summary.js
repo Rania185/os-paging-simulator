@@ -198,7 +198,7 @@ DC.push(
     n: 'No. An address outside the logical address space is illegal, and there is no page that could be loaded.'},
   {t: 'Shared code and private data', q: 'P1 and P2 execute the same program. Which pages can use the same frames?', a: 'Shared code', b: 'Private data',
     r: [['Copies in memory', 'One for all processes', 'One for each process'], ['Access', 'Read and execute', 'Read and write'], ['Example', 'P1 and P2: frame 3', 'P1: frame 7, P2: frame 5']],
-    n: 'The code pages, because reentrant code never changes. Data that a process changes needs its own frames.'},
+    n: 'The read-only code pages. Reentrant code can safely be entered again before an earlier call has finished. Each process keeps its own private data.'},
   {t: 'Context switch and swapping', q: 'The CPU changes from P1 to P3, and both are in RAM. Is anything swapped?', a: 'Context switch', b: 'Swapping',
     r: [['Changes', 'The process that executes on the CPU', 'The location of a memory image'], ['Moves data to or from the disk', 'No', 'Yes'], ['Example', 'P1 → P3, both in RAM', 'P2: RAM → backing store']],
     n: 'No. A context switch needs swapping only if the next process is not in RAM.'},
