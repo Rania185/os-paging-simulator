@@ -15,6 +15,17 @@
  text-transform:uppercase;letter-spacing:.32em;color:#176d98;white-space:nowrap;
 }
 @media(max-width:400px){.courseCredit .instructorCredit a .instructorName{font-size:13px;letter-spacing:.21em}}
+
+body:is(.study,.practice) .courseCredit {
+  font-size:13px; line-height:1.35; padding-block:5px; row-gap:3px;
+}
+body:is(.study,.practice) .courseCredit .instructorCredit a,
+body:is(.study,.practice) .courseCredit .instructorCredit a .instructorName {
+  font-size:13px; line-height:1.35; letter-spacing:.25em;
+}
+body:is(.study,.practice) .courseCredit .instructorCredit a svg {
+  width:15px!important; height:15px!important;
+}
 </style>
 </head>
 <body class="lecture">
