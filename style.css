@@ -234,8 +234,10 @@ footer{flex-wrap:wrap}button{min-height:44px}.steps{flex:1 0 100%;flex-wrap:nowr
 @media(max-width:480px){.txt table:not(.htab) th,.txt table:not(.htab) td{padding:.4rem .5rem}.txt pre{font-size:.8em;white-space:pre-wrap;overflow-wrap:anywhere}#dock{padding-inline:.8rem}}
 @media(max-width:360px){#tools:has(.keep){grid-template-columns:5.2rem 1fr 4rem}#tools .seg button{padding-inline:.5rem}.steps button{padding-inline:.35rem;font-size:.8rem}.steps .pri{padding-inline:.6rem}}
 
-.refs .courseCredit{margin-top:clamp(1.25rem,4vh,2.5rem);border-top:1px solid #9584ba55;padding-top:1.2rem;line-height:1.6;font-size:1rem;color:var(--mute)}
-.courseCredit a{display:inline-flex;align-items:center;gap:.45em;color:var(--brand);font-weight:700;text-decoration:none;vertical-align:bottom}
+
+/* Site credits are independent of the simulation controls. */
+.courseCredit{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.35rem 1rem;border-top:1px solid var(--line);padding:.5rem clamp(1rem,3vw,3rem);background:var(--panel);color:var(--mute);font-size:clamp(12px,.9rem,20px);line-height:1.5}
+.courseCredit a{display:inline-flex;align-items:center;gap:.42em;color:var(--brand);font-weight:700;text-decoration:none;vertical-align:bottom}
 .courseCredit a:hover,.courseCredit a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
-.courseCredit .dateCredit{margin-top:.85rem}
-.courseCredit .dateCredit,.courseCredit em{font-size:.93rem}
+.siteNote{text-align:right}
+@media(max-width:700px){.courseCredit{flex-direction:column;padding:.7rem .5rem;font-size:13px}.courseCredit,.siteNote{text-align:center}}
