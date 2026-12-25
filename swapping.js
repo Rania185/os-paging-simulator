@@ -84,7 +84,7 @@ const SwapWhy = Screen({
       ['P2 is back in RAM', 'P2 is ready and waits for the CPU. It will continue from its saved state.', ask('sa7', 'Recap: while P4 still existed, how much memory did the operating system and the four processes need together?', [['400 MB', 'This is the size of RAM.'], ['500 MB', 'Correct. 100 + 4 × 100 = 500 MB, more than the 400 MB of RAM.']])],
       ['Swapping', 'A process is moved temporarily out of memory to a backing store and later brought back for continued execution. If the choice follows priorities, as here, the method is called <b>roll out, roll in</b>.', ask('sa8', 'P1 is executing, and P3 is also in RAM. The CPU now changes from P1 to P3. Is swapping needed?', [['Yes', NS], ['No', NS]])],
       ['An ordinary context switch', `${P(10, 'sa8', 1)}Only the CPU changed from P1 to P3. No memory image was moved.`],
-      ['A context switch does not always involve swapping', 'Swapping is added only when the next process is not in RAM.', null, true]][k]);
+      ['A context switch does not always involve swapping', 'In this example, switching between two resident processes requires no swap transfer.', null, true]][k]);
     cards([card('Recap: while P4 existed', '', k === 9 && wk(`100 + 4 × 100 = <b>500</b> MB &gt; 400 MB of RAM`))]);
   }
 });
@@ -261,8 +261,8 @@ const SwapModern = Screen({
   },
   mobile(g) {
     const c = compact(), f = g.f - (c ? 0 : 1), F = c ? f : 30, W = c ? 720 : 570, H = c ? 290 : 400, at = i => c ? [20, 20 + i * 315] : [40 + i * 600, 70];
-    const s = cardG(...at(0), W, H, 'Flash storage', ['Small amount of space', 'Limited number of write cycles', 'Poor throughput to the CPU', '!Swapping not typical'], V('ink'), F) + cardG(...at(1), W, H, 'iOS (textbook)', ['Asks apps to release memory', 'Read-only data is discarded and', 'reloaded from flash if needed', '!Apps may be terminated'], V('blue'), F) + cardG(...at(2), W, H, 'Android (textbook)', ['Terminates apps if memory is low', 'First writes the application state', 'to flash', '!This allows a fast restart'], V('green'), F) + T(c ? 380 : 920, c ? 975 : 540, 'Both systems support paging.', f + 1, 'bold');
-    finish(g.vw, g.vh, s, 'Textbook examples of memory management on iOS and Android.');
+    const s = cardG(...at(0), W, H, 'Flash storage', ['Small amount of space', 'Limited number of write cycles', 'Poor throughput to the CPU', '!Swapping not typical'], V('ink'), F) + cardG(...at(1), W, H, 'iOS (textbook)', ['Asks apps to release memory', 'Read-only data is discarded and', 'reloaded from flash if needed', '!Apps may be terminated'], V('blue'), F) + cardG(...at(2), W, H, 'Android', ['May kill background processes', 'Apps can restore saved UI state', 'when recreated', '!zRAM can hold compressed pages'], V('green'), F) + T(c ? 380 : 920, c ? 975 : 540, 'Both systems support paging.', f + 1, 'bold');
+    finish(g.vw, g.vh, s, 'Examples of memory management on iOS and Android.');
   },
   async play(k) {
     const g = this.geo(), r = g.ram, lin = t => t;

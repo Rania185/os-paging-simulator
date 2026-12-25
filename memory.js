@@ -43,7 +43,7 @@ const PagesFrames = Screen({
       ['An 8-byte block wastes 4 bytes', 'The page fits, but the bytes marked × are wasted each time.', ask('pf2', 'How must the memory block compare with the process block so that no byte is wasted?', [['They are equal', 'Correct. Test it with the 4-byte block.'], ['Memory block larger', 'Then bytes are wasted, as here.'], ['Memory block smaller', 'Then the page does not fit.']])],
       ['A 4-byte block fits exactly', pred('pf0', 1) + 'Any block of the process now fits any block of memory.'],
       ['Page and frame', '<b class="B">Page:</b> a fixed-size block of logical memory, the memory seen by the process.<br><b class="G">Frame:</b> a fixed-size block of physical memory.'],
-      ['Page size equals frame size', 'S denotes this common size in bytes. It is a power of 2 that depends on the architecture and operating system: 4 KiB is common, and the slides give 512 bytes to 16 MB. S = 4 bytes is chosen here for teaching.'],
+      ['Page size equals frame size', 'S denotes this common size in bytes. It is a power of 2 that depends on the architecture and operating system: 4 KiB is common, and the slides give 512 bytes to 16 MB. Some processors also support 1 GB pages. S = 4 bytes is chosen here for teaching.'],
       ['Equal sizes make every free frame suitable for every page', 'A page is the content to be stored; a frame is the place where it is stored.', null, true],
       ['Check your understanding', '', ask('pf7', 'Can one page be split between two frames?', [['Yes', 'No. In this model, each page in memory occupies exactly one frame.'], ['No', 'Correct. In this model, each page in memory occupies exactly one frame.']])]][k]);
     cards([]);

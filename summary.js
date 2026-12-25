@@ -193,17 +193,17 @@ const DC = [
 ];
 const DC0 = DC.length, dcN = () => mode === 'study' ? DC.length : DC0;
 DC.push(
-  {t: 'Invalid page and page not in memory', q: 'Can the operating system resolve every invalid access by loading a page?', a: 'Invalid page', b: 'Valid page, not in memory',
-    r: [['In the logical address space', 'No', 'Yes'], ['After the trap', 'The access is refused', 'The page is loaded (page fault)'], ['Occurs', 'In every model', 'Only with demand paging']],
-    n: 'No. An address outside the logical address space is illegal, and there is no page that could be loaded.'},
+  {t: 'Invalid address and non-resident page', q: 'Can the operating system resolve every invalid access by loading a page?', a: 'Invalid address', b: 'Valid page, not in memory',
+    r: [['In the logical address space', 'No', 'Yes'], ['After the trap', 'The access is refused', 'The OS tries to resolve the fault'], ['Occurs', 'In every model', 'On first use or after eviction, for example']],
+    n: 'No. An address outside the logical address space is illegal, and there is no page to load. The diagram shows a swapped-out page. Other faults may require no disk access.'},
   {t: 'Shared code and private data', q: 'P1 and P2 execute the same program. Which pages can use the same frames?', a: 'Shared code', b: 'Private data',
     r: [['Copies in memory', 'One for all processes', 'One for each process'], ['Access', 'Read and execute', 'Read and write'], ['Example', 'P1 and P2: frame 3', 'P1: frame 7, P2: frame 5']],
     n: 'The read-only code pages. Reentrant code can safely be entered again before an earlier call has finished. Each process keeps its own private data.'},
   {t: 'Context switch and swapping', q: 'The CPU changes from P1 to P3, and both are in RAM. Is anything swapped?', a: 'Context switch', b: 'Swapping',
-    r: [['Changes', 'The process that executes on the CPU', 'The location of a memory image'], ['Moves data to or from the disk', 'No', 'Yes'], ['Example', 'P1 → P3, both in RAM', 'P2: RAM → backing store']],
-    n: 'No. A context switch needs swapping only if the next process is not in RAM.'},
+    r: [['Changes', 'The process that executes on the CPU', 'The location of a memory image'], ['Moves a memory image in this model', 'No', 'Yes'], ['Example', 'P1 → P3, both in RAM', 'P2: RAM → backing store']],
+    n: 'No. Both processes are resident in this example.'},
   {t: 'Paging and swapping', q: 'All pages of a process are in RAM. Is the process paged, swapped, or both?', a: 'Paging', b: 'Swapping',
-    r: [['Purpose', 'Divides memory into pages and frames', 'Frees RAM by moving data to the backing store'], ['Uses the disk', 'Not necessarily', 'Always'], ['Example', 'Page 3 is in frame 1', 'P2 leaves RAM for a while']],
+    r: [['Purpose', 'Divides memory into pages and frames', 'Frees RAM by moving data to the backing store'], ['Uses the disk', 'No', 'Yes, in the traditional disk-based model'], ['Example', 'Page 3 is in frame 1', 'P2 leaves RAM for a while']],
     n: 'It is paged, but not swapped. Both can be combined: swapping with paging.'},
   {t: 'Traditional and page-based swapping', q: 'Only 10 MB of RAM are needed. How much of a 100 MB process must leave?', a: 'Whole-process swapping', b: 'Swapping with paging',
     r: [['Unit of transfer', 'The complete memory image', 'Single pages'], ['Remains in RAM', 'Nothing', 'All other pages'], ['Example at 50 MB/s', '100 MB: 2 s', '10 MB: 0.2 s']],
@@ -218,7 +218,7 @@ const DCX = [
   [on => R(40, 60, 170, 100, '#fff', V('ink'), 4, 8) + T(125, 38, 'RAM', 20, 'mu') + (on ? '' : dcB(48, 68, 154, 84, '100 MB', '#7a4fa3')) + dcDisk(450, on, dcB(462, 84, 106, 60, '100 MB', '#7a4fa3')) + (on ? dcA('M222 110H434', 'P') : ''), on => R(40, 60, 170, 100, '#fff', V('ink'), 4, 8) + T(125, 38, 'RAM', 20, 'mu') + dcB(48, 68, on ? 138 : 154, 84, on ? '90 MB' : '100 MB', '#7a4fa3') + dcDisk(450, on, dcB(478, 90, 74, 48, '10', '#7a4fa3')) + (on ? dcA('M222 110H434', 'P') : '')]];
 const Confuse = Screen({
   title: 'Don’t Confuse',
-  scene: k => (k >> 1) >= DC0 + 2 ? 'These terms belong to swapping (section 15).' : (k >> 1) >= DC0 ? `These terms belong to ${(k >> 1) === DC0 ? 'memory protection (section 13)' : 'shared pages (section 14)'}.` : 'These terms are easily confused. All examples use logical address 13 and the original page table.',
+  scene: k => (k >> 1) >= DC0 + 2 ? 'These terms belong to swapping (section 15).' : (k >> 1) >= DC0 ? `These terms belong to ${(k >> 1) === DC0 ? 'memory protection (section 13)' : 'shared pages (section 14)'}.` : 'These terms are easily confused. Unless otherwise stated, examples use logical address 13 and the original page table.',
   guide: () => 'What is the difference?',
   board: true, last: DC0 * 2 - 1,
   mini(i, side, on) {
@@ -282,7 +282,7 @@ const Exercise = Screen({
   async play(k) { if (compact()) return; if (k === 4) await Promise.all([travel('1', 5, 'blue', 700), travel('2', 5, 'orange', 900)]); if (k === 5) { await travel('3', 5, 'blue', 900); await travel('4', 11, 'green', 700); } if (k === 6) { await travel('5', '× 8', 'green', 600); await Promise.all([travel('6', 88, 'green', 700), travel('7', 5, 'orange', 1000)]); } },
   text(k) {
     const Q = ['Find the number of pages and the number of frames.', 'Find m, k and n.', 'Find the lengths of the page-number and frame-number fields.', 'Find the page number and the offset.', 'Find the frame number.', 'Find the frame base address and the physical address.', 'Verify the physical address in binary.', 'State which quantity is looked up, and explain why it cannot be calculated.'];
-    const A = ['64 / 8 = <b>8 pages</b>; 128 / 8 = <b>16 frames</b>', 'm = log₂ 64 = <b>6</b>; k = log₂ 128 = <b>7</b>; n = log₂ 8 = <b>3</b>', 'Page number: 6 − 3 = <b>3 bits</b>; frame number: 7 − 3 = <b>4 bits</b>', '<span class="B">p = ⌊45 / 8⌋ = ⌊5.625⌋ = <b>5</b></span>; <span class="O">d = 45 − 5 × 8 = <b>5</b></span>', '<span class="G">f = PageTable[5] = <b>11</b></span>, looked up', 'Frame base address = 11 × 8 = <b>88</b>; <span class="G">PA = 88 + 5 = <b>93</b></span>', '<span class="B">101</span> <span class="O">101</span> → <span class="G">1011</span> <span class="O">101</span>; 1011101₂ = 64 + 16 + 8 + 4 + 1 = <b>93</b>', 'The frame number. The operating system chooses the frame, so only the page table records it.'];
+    const A = ['64 / 8 = <b>8 pages</b>; 128 / 8 = <b>16 frames</b>', 'm = log₂ 64 = <b>6</b>; k = log₂ 128 = <b>7</b>; n = log₂ 8 = <b>3</b>', 'Page number: 6 − 3 = <b>3 bits</b>; frame number: 7 − 3 = <b>4 bits</b>', '<span class="B">p = ⌊45 / 8⌋ = ⌊5.625⌋ = <b>5</b></span>; <span class="O">d = 45 − 5 × 8 = <b>5</b></span>', '<span class="G">f = PageTable[5] = <b>11</b></span>, looked up', 'Frame base address = 11 × 8 = <b>88</b>; <span class="G">PA = 88 + 5 = <b>93</b></span>', '<span class="B">101</span> <span class="O">101</span> → <span class="G">1011</span> <span class="O">101</span>; 1011101₂ = 64 + 16 + 8 + 4 + 1 = <b>93</b>', 'The frame number. The operating system chooses the frame, and the page table records the mapping.'];
     if (k === 0) say('Translate logical address 45', 'Byte-addressable system. Logical address space: 64 bytes. Physical memory: 128 bytes. Page size: 8 bytes. The CPU generates logical address 45.', ask('e0', 'Translate logical address 45 and answer parts 1 to 8. Suggested time: 5 minutes, individually, then compare with a neighbour.'));
     else say('', '', ask('e' + k, `${k}. ${Q[k - 1]}`, null, A[k - 1]));
     const li = (a, b) => `<ol start="${a + 1}" class="tasks">${Q.slice(a, b).map((q, i) => `<li>${k > a + i ? `<span class="${k === a + i + 1 ? 'late' : ''}" style="--i:0">${A[a + i]}</span>` : `<span class="mute">${q}</span>`}</li>`).join('')}</ol>`;
