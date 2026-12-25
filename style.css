@@ -241,4 +241,16 @@ footer{flex-wrap:wrap}button{min-height:44px}.steps{flex:1 0 100%;flex-wrap:nowr
 .courseCredit a:hover,.courseCredit a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 .siteNote{text-align:right}
 @media(max-width:700px){.courseCredit{flex-direction:column;padding:.7rem .5rem;font-size:13px}.courseCredit,.siteNote{text-align:center}}
-.courseCredit .instructorName{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35em;font-weight:700;line-height:1.14}
+.courseCredit .instructorCredit a {
+  font-family: Inter, Arial, sans-serif;
+  font-size: clamp(13px, 1.04em, 19px);
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .32em;
+  color: #176d98;
+  white-space: nowrap;
+}
+.courseCredit .instructorCredit a:hover,
+.courseCredit .instructorCredit a:focus-visible {color:var(--brand)}
+@media(max-width:400px){.courseCredit .instructorCredit a{letter-spacing:.21em}}
