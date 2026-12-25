@@ -17,14 +17,20 @@
 @media(max-width:400px){.courseCredit .instructorCredit a .instructorName{font-size:13px;letter-spacing:.21em}}
 
 body:is(.study,.practice) .courseCredit {
-  font-size:13px; line-height:1.35; padding-block:5px; row-gap:3px;
+  font-size:12px; line-height:1.35; padding-block:3px; row-gap:3px;
 }
 body:is(.study,.practice) .courseCredit .instructorCredit a,
 body:is(.study,.practice) .courseCredit .instructorCredit a .instructorName {
-  font-size:13px; line-height:1.35; letter-spacing:.25em;
+  font-size:12px; line-height:1.35; letter-spacing:.19em;
 }
 body:is(.study,.practice) .courseCredit .instructorCredit a svg {
-  width:15px!important; height:15px!important;
+  width:13px!important; height:13px!important;
+}
+
+@media(min-width:1180px){
+ body:is(.study,.practice) .courseCredit{padding-block:5px;flex-wrap:wrap}
+ body:is(.study,.practice) .courseCredit :is(.instructorCredit,.siteNote){display:flex;align-items:center;flex-wrap:wrap}
+ body:is(.study,.practice) .courseCredit :is(.instructorCredit>div+div,.siteNote>em)::before{content:"·";margin-inline:.6em;font-style:normal}
 }
 </style>
 </head>
